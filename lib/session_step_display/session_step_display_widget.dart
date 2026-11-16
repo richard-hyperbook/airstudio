@@ -321,7 +321,7 @@ class _SessionStepDisplayWidgetState
                         enclosingSetState();
                       },
                     ),
-                    SizedBox(height: kIconButtonGap),
+/*                    SizedBox(height: kIconButtonGap),
                     FlutterFlowIconButton(
                       showLoadingIndicator: true,
                       caption: 'Transcribe',
@@ -359,7 +359,7 @@ class _SessionStepDisplayWidgetState
                           },
                           body: 'aac' +
                               sessionStep.reference!.path! +
-                              /*sessionStep.maxAudioVersion.toString()*/
+                              *//*sessionStep.maxAudioVersion.toString()*//*
                               '.aac',
                         );
                         print('(PQ2)${respAccessToken.statusCode}');
@@ -407,7 +407,7 @@ class _SessionStepDisplayWidgetState
                         }
                         setState(() {});
                       },
-                    ),
+                    ),*/
                   ],
                 ),
                 Expanded(child: displayThumbnail(sessionStep)),
