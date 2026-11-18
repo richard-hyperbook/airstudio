@@ -385,6 +385,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.11"
+  deepgram_speech_to_text:
+    dependency: "direct main"
+    description:
+      name: deepgram_speech_to_text
+      sha256: "576ed175bce68c7303ca07bfa63dad40758086ee3934a7e149fcdd339197d43e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.2.0"
   desktop_webview_window:
     dependency: transitive
     description:
@@ -1901,6 +1909,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  universal_file:
+    dependency: transitive
+    description:
+      name: universal_file
+      sha256: d1a957fccaad2a32023b62fe435b273ee47aaf2eb804709795e4bf4afff50960
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   universal_html:
     dependency: "direct main"
     description:
@@ -2085,6 +2101,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.1"
+  wav:
+    dependency: transitive
+    description:
+      name: wav
+      sha256: "2c932c74a531befedcb1d44bb24dd95fea8c801590d560c73fa94f35c5ef6551"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.5.0"
   web:
     dependency: "direct main"
     description:

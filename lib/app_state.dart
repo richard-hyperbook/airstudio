@@ -12,10 +12,10 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 96;
+final int versionNumber = 97;
 
 
-// late SharedPreferences globalSharedPrefs;
+late SharedPreferences globalSharedPrefs;
 DocumentReference? _introductionHyperbook;
 
 
@@ -23,16 +23,19 @@ class FFAppState extends ChangeNotifier {
   factory FFAppState() {
     return _instance;
   }
+ Future<void> initializePersistedState() async {
+    print('(IPS1)');
+  }
 
   FFAppState._internal();
   static final FFAppState _instance = FFAppState._internal();
 
   void update(VoidCallback callback) {
     callback();
-    // notifyListenersFilter();
+    //notifyListenersFilter();
   }
 
-  // late SharedPreferences globalSharedPrefs;
+  //late SharedPreferences globalSharedPrefs;
 
   DocumentReference? _currentHyperbook;
   DocumentReference? get currentHyperbook => _currentHyperbook;

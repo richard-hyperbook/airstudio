@@ -56,6 +56,8 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../../custom_code/widgets/trimmer3.dart';
 import '../../session_display/session_display_widget.dart';
 import 'package:progress_dialog_null_safe/progress_dialog_null_safe.dart';
+import 'package:deepgram_speech_to_text/deepgram_speech_to_text.dart';
+import 'package:flutter/services.dart';
 
 http.Client _http = http.Client();
 
@@ -321,7 +323,7 @@ class _SessionStepDisplayWidgetState
                         enclosingSetState();
                       },
                     ),
-/*                    SizedBox(height: kIconButtonGap),
+                    SizedBox(height: kIconButtonGap),
                     FlutterFlowIconButton(
                       showLoadingIndicator: true,
                       caption: 'Transcribe',
@@ -347,27 +349,9 @@ class _SessionStepDisplayWidgetState
                         print(
                           '(PQ1)${currentSessionStep}++++${sessionStep.reference!.path!}....${sessionStep.maxAudioVersion.toString()}',
                         );
-                        final uri = Uri.parse(
-                          'https://698718ad000f1cc14442.fra.appwrite.run',
-                        );
-                        //final creds = base64.encode(utf8.encode('$clientId:$secret'));
-                        final respAccessToken = await _http.post(
-                          uri,
-                          headers: {
-                            // 'Authorization': 'Basic $creds',
-                            'Content-Type': 'application/json',
-                          },
-                          body: 'aac' +
-                              sessionStep.reference!.path! +
-                              *//*sessionStep.maxAudioVersion.toString()*//*
-                              '.aac',
-                        );
-                        print('(PQ2)${respAccessToken.statusCode}');
 
-                        print(respAccessToken.body);
-                        var respDynamic = jsonDecode(respAccessToken.body);
-                        Map<String, dynamic> respObject =
-                            respDynamic as Map<String, dynamic>;
+                       final transcribedString = await transcribeDeepgram(getFilePath(FileKind.aac, sessionStep.reference!.path!));
+                       print('(DG4)${transcribedString}');
 
                         showDialog<bool>(
                             context: context,
@@ -385,20 +369,25 @@ class _SessionStepDisplayWidgetState
                                             MediaQuery.sizeOf(context).width *
                                                 0.85,
                                         child: Text(
-                                            respObject['transcription']!
-                                                as String,
+                                            transcribedString?? 'TRANSCRIPTION FAILED',
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium)),
                                   ),
                                 );
                               });
                             });
-
+                        String transcrptionText = 'Therapist: ${currentUser!.displayName}\nClient: ${sessions![currentSessionIndex].clientDisplayName}\nDate: ${(DateFormat.yMMMd().format(sessions![currentSessionIndex].$createdAt!))}\n';
+                        transcrptionText += 'Step: ${(index + 1).toString()}\nQuestion: ${sessionStep.question}\nAnswer: ${transcribedString?? 'TRANSCRIPTION FAILED'}\n';
+                        await updateDocument(
+                            collection: sessionStepsRef,
+                            document: sessionStep.reference,
+                            data: {kSessionStepTranscription: transcrptionText});
+                        Clipboard.setData(ClipboardData(text: transcrptionText));
                         print(
-                          '(PQ4)${index}~~~~${respDynamic}....${respObject},,,,${transcriptionList[index]}',
+                          '(PQ4)${index}~~~~${transcrptionText},,,,${transcriptionList[index]}',
                         );
-                        if (respAccessToken.statusCode < 200 ||
-                            respAccessToken.statusCode >= 300) {
+
+                        if (false) {
                           toast(
                             context,
                             'Error in transcription',
@@ -407,7 +396,7 @@ class _SessionStepDisplayWidgetState
                         }
                         setState(() {});
                       },
-                    ),*/
+                    ),
                   ],
                 ),
                 Expanded(child: displayThumbnail(sessionStep)),

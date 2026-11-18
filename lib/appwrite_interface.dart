@@ -50,6 +50,9 @@ import 'package:ffmpeg_kit_flutter_new/session.dart';
 import 'package:permission_handler/permission_handler.dart'
     as permissionHandler;
 import 'package:path/path.dart';
+import 'package:deepgram_speech_to_text/deepgram_speech_to_text.dart';
+// import 'package:deepgram_listen_result/deepgram_listen_result.dart';
+
 /*
 
 Future<void> handlePermission(permissionHandler.Permission permission, String name) async {
@@ -264,6 +267,7 @@ const Duration kStandardReverseTransitionTime = Duration(milliseconds: 300);
 
 bool showLogoEtcOnMap = true;
 bool isIncomingResetPassword = false;
+Deepgram? deepgram;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -2460,4 +2464,31 @@ Future<void> logString(String s) async {
       child: Text(s),
     ));*/
   // });
+}
+
+Future<void> setupDeepgram() async {
+  models.Document doc = await getDocument(
+      collection: DocumentReference(path: '69a9253600091c44ad9f'),
+      document: DocumentReference(path:  '69a925d2001d220fb19e'));
+  final String key = doc.data['deepgram'] as String;
+  deepgram = Deepgram(key);
+  final isValid = await deepgram!.isApiKeyValid();
+  print('(DG1)${key}....${doc.data},,,,${isValid}');
+}
+
+Future<String?> transcribeDeepgram(String speechFilePath) async {
+  // reference : https://developers.deepgram.com/reference/listen-file
+  final Map<String, bool> baseParams = {
+    // 'model': 'nova-2-general',
+//  'detect_language': true,
+//  'filler_words': false,
+//  'punctuation': true,
+//  'paragraphs': true,
+    'smart_format': true,
+  };
+  final file = File(speechFilePath);
+  final  res = await deepgram!.listen.file(file, queryParams:  baseParams);
+  print('(DG3)${speechFilePath}....${res.transcript}');
+  String? rt = res.transcript;
+  return rt;
 }

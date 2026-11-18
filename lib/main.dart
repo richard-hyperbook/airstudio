@@ -90,12 +90,13 @@ void main() async {
   }*/
   print('(AAU5)');
 
-  // await FlutterFlowTheme.initialize();
-  //>print('(SU8)${globalSharedPrefs}');
+   await FlutterFlowTheme.initialize();
+
+   print('(SU8)${globalSharedPrefs}');
   print('(AAU6)');
 
   final FFAppState appState = FFAppState(); // Initialize FFAppState
-  // await appState.initializePersistedState();
+    await appState.initializePersistedState();
   print('(AAU7)');
 
   // await initializePersistedState();
