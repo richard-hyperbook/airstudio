@@ -197,7 +197,7 @@ class _SessionStepDisplayWidgetState
         onPressed: () async {
           currentSessionStep = sessionStep;
           final String filePath =
-              getFilePath(FileKind.aac, sessionStep.reference!.path!);
+          getFilePath(FileKind.aac, sessionStep.reference!.path!);
           // await setMaxVersionNumbersCurrentSessionStep();
           // int maxVersion = currentSessionStep!.maxAudioVersion!;
           if (!(await isFileInAppDir(filePath))) {
@@ -237,9 +237,10 @@ class _SessionStepDisplayWidgetState
 
   Widget displaySessionStep(
       {required SessionStepsRecord sessionStep, required int index
-      // int maxVersion,
+        // int maxVersion,
       }) {
-    print('(ss111)${index}');
+
+    print('(pq111)${index}');
     loadImageLocalPath(sessionStep /*, maxVersion*/);
     return Material(
       color: Colors.transparent,
@@ -339,7 +340,7 @@ class _SessionStepDisplayWidgetState
                         await storeStorageFile(
                             bucketId: artTheopyAIRaudiosRef.path!,
                             storageFileId:
-                                'aac' + sessionStep.reference!.path! + '.aac',
+                            'aac' + sessionStep.reference!.path! + '.aac',
                             localFilePath: getFilePath(
                                 FileKind.aac, sessionStep.reference!.path!),
                             deleteIfNecessary: true);
@@ -350,8 +351,8 @@ class _SessionStepDisplayWidgetState
                           '(PQ1)${currentSessionStep}++++${sessionStep.reference!.path!}....${sessionStep.maxAudioVersion.toString()}',
                         );
 
-                       final transcribedString = await transcribeDeepgram(getFilePath(FileKind.aac, sessionStep.reference!.path!));
-                       print('(DG4)${transcribedString}');
+                        final transcribedString = await transcribeDeepgram(getFilePath(FileKind.aac, sessionStep.reference!.path!));
+                        print('(DG4)${transcribedString}');
 
                         showDialog<bool>(
                             context: context,
@@ -361,20 +362,20 @@ class _SessionStepDisplayWidgetState
                               currentSessionStep = sessionStep;
                               return StatefulBuilder(
                                   builder: (context, setState) {
-                                return AlertDialog(
-                                  title: Text('Transcription'),
-                                  content: SingleChildScrollView(
-                                    child: Container(
-                                        width:
+                                    return AlertDialog(
+                                      title: Text('Transcription'),
+                                      content: SingleChildScrollView(
+                                        child: Container(
+                                            width:
                                             MediaQuery.sizeOf(context).width *
                                                 0.85,
-                                        child: Text(
-                                            transcribedString?? 'TRANSCRIPTION FAILED',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium)),
-                                  ),
-                                );
-                              });
+                                            child: Text(
+                                                transcribedString?? 'TRANSCRIPTION FAILED',
+                                                style: FlutterFlowTheme.of(context)
+                                                    .bodyMedium)),
+                                      ),
+                                    );
+                                  });
                             });
                         String transcrptionText = 'Therapist: ${currentUser!.displayName}\nClient: ${sessions![currentSessionIndex].clientDisplayName}\nDate: ${(DateFormat.yMMMd().format(sessions![currentSessionIndex].$createdAt!))}\n';
                         transcrptionText += 'Step: ${(index + 1).toString()}\nQuestion: ${sessionStep.question}\nAnswer: ${transcribedString?? 'TRANSCRIPTION FAILED'}\n';
@@ -425,17 +426,17 @@ class _SessionStepDisplayWidgetState
   List<BackupFileDetail> backupFileDetailList = [];
 
   void loadImageLocalPath(
-    SessionStepsRecord sessionStep,
-  ) {
+      SessionStepsRecord sessionStep,
+      ) {
     localImagePath =
         appDirPath! + '/photo' + sessionStep.reference!.path! + '.jpg';
     print('(SS212)${localImagePath}');
   }
 
   void insertPicture(
-    BuildContext context,
-    SessionStepsRecord sessionStep,
-  ) async {
+      BuildContext context,
+      SessionStepsRecord sessionStep,
+      ) async {
     // //> print('(X400)${jobData[kJrAMS][0]}');
     // String? role = Provider.of<ScaffoldData>(context, listen: false).cUserRole;
     ImagePicker picker;
@@ -523,7 +524,7 @@ class _SessionStepDisplayWidgetState
       menuLabelList: ['Login'],
       menuIconList: [kIconLogin],
       menuTargets: [
-        (context) async {
+            (context) async {
           //# context.goNamedAuth('login', context.mounted);
           if (currentUser!.archiveSessions ?? false) {
             await storeAIRInCloud(currentSessionIndex);
@@ -616,10 +617,10 @@ class _SessionStepDisplayWidgetState
                 title: Text(
                   'Edit AIR',
                   style: FlutterFlowTheme.of(context).headlineMedium.override(
-                        fontFamily: 'Rubik',
-                        color: Colors.white,
-                        fontSize: 22.0,
-                      ),
+                    fontFamily: 'Rubik',
+                    color: Colors.white,
+                    fontSize: 22.0,
+                  ),
                 ),
                 actions: [
                   // insertOutstandingRequestsButton(context),
@@ -663,7 +664,7 @@ class _SessionStepDisplayWidgetState
                                   'Client: ${sessions![currentSessionIndex].clientDisplayName}',
                                   softWrap: false,
                                   style:
-                                      FlutterFlowTheme.of(context).bodyMedium,
+                                  FlutterFlowTheme.of(context).bodyMedium,
                                 ),
                               )),
                           Padding(
@@ -682,7 +683,7 @@ class _SessionStepDisplayWidgetState
                                   softWrap: false,
                                   'Date: ${(DateFormat.yMMMd().format(sessions![currentSessionIndex].$createdAt!))}',
                                   style:
-                                      FlutterFlowTheme.of(context).bodyMedium,
+                                  FlutterFlowTheme.of(context).bodyMedium,
                                 ),
                               )),
                           Padding(
@@ -735,11 +736,11 @@ class BackupFileDetail {
   DocumentReference hyperbookReference;
   models.File? file;
   BackupFileDetail(
-    this.hyperbookName,
-    this.versionNumber,
-    this.hyperbookReference,
-    this.file,
-  );
+      this.hyperbookName,
+      this.versionNumber,
+      this.hyperbookReference,
+      this.file,
+      );
 }
 
 List<CP> cpList = [];
@@ -826,6 +827,7 @@ class _RecordPlayState extends State<RecordPlay> {
 
   @override
   Widget build(BuildContext context) {
+    print('(PQ100)${_recordedFilePath}....${widget.sessionStep.audioFileValid}');
     return Container(
       height: 120,
       width: 500,
@@ -866,28 +868,28 @@ class _RecordPlayState extends State<RecordPlay> {
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
                     elevation: 9.0, backgroundColor: Colors.black),
-                onPressed: _recordedFilePath == null
+                onPressed: ((_recordedFilePath == null) && (!widget.sessionStep.audioFileValid!))
                     ? null
                     : () async {
-                        await initializer();
-                        setState(() {
-                          _playAudio = !_playAudio;
-                        });
-                        if (_playAudio) playFunc();
-                        if (!_playAudio) stopPlayFunc();
-                      },
+                  await initializer();
+                  setState(() {
+                    _playAudio = !_playAudio;
+                  });
+                  if (_playAudio) playFunc();
+                  if (!_playAudio) stopPlayFunc();
+                },
                 icon: _playAudio
                     ? const Icon(Icons.stop, color: Colors.white)
                     : const Icon(Icons.play_arrow, color: Colors.white),
                 label: _playAudio
                     ? const Text(
-                        "Stop",
-                        style: TextStyle(fontSize: 28, color: Colors.white),
-                      )
+                  "Stop",
+                  style: TextStyle(fontSize: 28, color: Colors.white),
+                )
                     : const Text(
-                        "Play",
-                        style: TextStyle(fontSize: 28, color: Colors.white),
-                      ),
+                  "Play",
+                  style: TextStyle(fontSize: 28, color: Colors.white),
+                ),
               ),
             ],
           ),
@@ -995,7 +997,7 @@ class _RecordPlayState extends State<RecordPlay> {
       _recordedFilePath = await _recordingSession.stopRecorder();
       _recorderSubscription?.cancel();
       final String path =
-          getFilePath(FileKind.aac, widget.sessionStep.reference!.path!);
+      getFilePath(FileKind.aac, widget.sessionStep.reference!.path!);
       final String backupPath = path.replaceAll('/aac', '/BACKUPaac');
       File backupFile = await File(path).copy(backupPath);
 
@@ -1046,139 +1048,139 @@ class _RecordPlayState extends State<RecordPlay> {
         children: <Widget>[
           (currentUser!.role! == kRoleAdministrator)
               ? Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: FFButtonWidget(
-                    text: 'check',
-                    onPressed: () async {
-                      String? message = currentUser!.userMessage;
-                      //>print('(UM4)${message}');
-                      if ((message != null) && (message != '')) {
-                        //>print('(UM5)${message}');
-                        showDialog<bool>(
-                          context: context,
-                          builder: (BuildContext context) {
-                            // currentCachedHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
-                            //>print('(UM6)${message}');
-                            return StatefulBuilder(
-                              builder: (context, setState) {
-                                return AlertDialog(
-                                  title: Text('Message'),
-                                  content: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(message),
-                                    ],
-                                  ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(
-                                        context,
-                                        false,
-                                      ),
-                                      child: const Text(
-                                        'Cancel',
-                                      ),
-                                    ),
-                                    TextButton(
-                                      onPressed: () async {
-                                        toast(
-                                          context,
-                                          '',
-                                          ToastKind.success,
-                                        );
-                                        context.pop();
-                                      },
-                                      child: const Text(
-                                        'Confirm',
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              },
-                            );
-                          },
-                        );
-                      }
+            padding: const EdgeInsets.all(8.0),
+            child: FFButtonWidget(
+              text: 'check',
+              onPressed: () async {
+                String? message = currentUser!.userMessage;
+                //>print('(UM4)${message}');
+                if ((message != null) && (message != '')) {
+                  //>print('(UM5)${message}');
+                  showDialog<bool>(
+                    context: context,
+                    builder: (BuildContext context) {
+                      // currentCachedHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
+                      //>print('(UM6)${message}');
+                      return StatefulBuilder(
+                        builder: (context, setState) {
+                          return AlertDialog(
+                            title: Text('Message'),
+                            content: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(message),
+                              ],
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(
+                                  context,
+                                  false,
+                                ),
+                                child: const Text(
+                                  'Cancel',
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () async {
+                                  toast(
+                                    context,
+                                    '',
+                                    ToastKind.success,
+                                  );
+                                  context.pop();
+                                },
+                                child: const Text(
+                                  'Confirm',
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      );
                     },
-                    options: FFButtonOptions(
-                      //width: 200.0,
-                      height: 30.0,
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        10.0,
-                        0.0,
-                        10.0,
-                        0.0,
-                      ),
-                      iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0,
-                      ),
-                      color: FlutterFlowTheme.of(
-                        context,
-                      ).primary,
-                      textStyle: FlutterFlowTheme.of(
-                        context,
-                      ).titleSmall.override(
-                            fontFamily: 'Rubik',
-                            color: Colors.white,
-                            fontSize: 12.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                      elevation: 2.0,
-                      borderSide: const BorderSide(
-                        color: Colors.transparent,
-                      ),
-                      borderRadius: BorderRadius.circular(
-                        8.0,
-                      ),
-                    ),
-                  ),
-                )
+                  );
+                }
+              },
+              options: FFButtonOptions(
+                //width: 200.0,
+                height: 30.0,
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  10.0,
+                  0.0,
+                  10.0,
+                  0.0,
+                ),
+                iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                ),
+                color: FlutterFlowTheme.of(
+                  context,
+                ).primary,
+                textStyle: FlutterFlowTheme.of(
+                  context,
+                ).titleSmall.override(
+                  fontFamily: 'Rubik',
+                  color: Colors.white,
+                  fontSize: 12.0,
+                  fontWeight: FontWeight.bold,
+                ),
+                elevation: 2.0,
+                borderSide: const BorderSide(
+                  color: Colors.transparent,
+                ),
+                borderRadius: BorderRadius.circular(
+                  8.0,
+                ),
+              ),
+            ),
+          )
               : Container(),
           (currentUser!.role! == kUserLevelSupervisor)
               ? Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: FFButtonWidget(
-                    text: 'loadDB',
-                    onPressed: () async {},
-                    options: FFButtonOptions(
-                      //width: 200.0,
-                      height: 30.0,
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        10.0,
-                        0.0,
-                        10.0,
-                        0.0,
-                      ),
-                      iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0,
-                      ),
-                      color: FlutterFlowTheme.of(
-                        context,
-                      ).primary,
-                      textStyle: FlutterFlowTheme.of(
-                        context,
-                      ).titleSmall.override(
-                            fontFamily: 'Rubik',
-                            color: Colors.white,
-                            fontSize: 12.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                      elevation: 2.0,
-                      borderSide: const BorderSide(
-                        color: Colors.transparent,
-                      ),
-                      borderRadius: BorderRadius.circular(
-                        8.0,
-                      ),
-                    ),
-                  ),
-                )
+            padding: const EdgeInsets.all(8.0),
+            child: FFButtonWidget(
+              text: 'loadDB',
+              onPressed: () async {},
+              options: FFButtonOptions(
+                //width: 200.0,
+                height: 30.0,
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  10.0,
+                  0.0,
+                  10.0,
+                  0.0,
+                ),
+                iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                ),
+                color: FlutterFlowTheme.of(
+                  context,
+                ).primary,
+                textStyle: FlutterFlowTheme.of(
+                  context,
+                ).titleSmall.override(
+                  fontFamily: 'Rubik',
+                  color: Colors.white,
+                  fontSize: 12.0,
+                  fontWeight: FontWeight.bold,
+                ),
+                elevation: 2.0,
+                borderSide: const BorderSide(
+                  color: Colors.transparent,
+                ),
+                borderRadius: BorderRadius.circular(
+                  8.0,
+                ),
+              ),
+            ),
+          )
               : Container(),
         ],
       ),

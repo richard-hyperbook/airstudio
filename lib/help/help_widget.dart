@@ -89,7 +89,8 @@ class _HelpWidgetState extends State<HelpWidget> {
     _model = createModel(context, () => HelpModel());
     animatedTextController = AnimatedTextController();
     // initVideo();
-    _model.textController ??= TextEditingController(text: currentUserDisplayName);
+    _model.textController ??=
+        TextEditingController(text: currentUserDisplayName);
     print('(SA41)');
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // await initVideo();
@@ -154,22 +155,27 @@ class _HelpWidgetState extends State<HelpWidget> {
       );
     }
 
-      const String loginScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac79b09003d2ff593ce/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjNzliM2VjZGE3OGE1NTNiNGIiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjNzliMDkwMDNkMmZmNTkzY2UiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjIiLCJpYXQiOjE3OTE0NjYzMDJ9.bEafq52kBHWlb72qGE43xQWAnJ1kqxR56kkk02m_a7s&project=696ddda6001b28f2352e';
-    const String sessionScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8b9a2001a8cb23c24/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGZhNjk1ZTExZjljNDY2NjUiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGI5YTIwMDFhOGNiMjNjMjQiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjMiLCJpYXQiOjE3OTE1NTYyMDF9.GC-xlfmqOA0EWxtItPDhiQKlThA0jYYm0SaOY22cAW4&project=696ddda6001b28f2352e';
-          const String editAirScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8ba5d001680340d8e/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGJhNjZlZjJjZjQxY2MzYWEiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGJhNWQwMDE2ODAzNDBkOGUiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjQiLCJpYXQiOjE3OTE1Mzk4MTR9.eAXVukmI3HPpM2_vtYhnffjWgU2oS_zkf2u_EWpJ6eM&project=696ddda6001b28f2352e';
-          const String clientsScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e90a0012b85a0116/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5MzZjMWFlYjYyMTcwOGIiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU5MGEwMDEyYjg1YTAxMTYiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjgiLCJpYXQiOjE3OTE1NTE3OTh9.w7OYyG95BjbfPZRMulYG4Nc3xsT0wsSvafrILwLdXZc&project=696ddda6001b28f2352e';
-        const String templatesScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e8cf0022b88eb4b5/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5YzJhOTFmODBjOTQ1OTgiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU4Y2YwMDIyYjg4ZWI0YjUiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjciLCJpYXQiOjE3OTE1NTE5Mzh9.XwSmgLVcgV88NKmWv0WGcISuB-n6LVBAc67ix_-SWYo&project=696ddda6001b28f2352e';
-          const String profileScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e8800025b9b0723e/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5ZjBlMWM3NTg5MTM4NjAiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU4ODAwMDI1YjliMDcyM2UiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjYiLCJpYXQiOjE3OTE1NTE5ODR9.XlXyeOLRJRRyV2yXf9Gicx45f7V-EniKQSNZiHOCpW8&project=696ddda6001b28f2352e';
-          const String editAIRScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e8800025b9b0723e/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5ZjBlMWM3NTg5MTM4NjAiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU4ODAwMDI1YjliMDcyM2UiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjYiLCJpYXQiOjE3OTE1NTE5ODR9.XlXyeOLRJRRyV2yXf9Gicx45f7V-EniKQSNZiHOCpW8&project=696ddda6001b28f2352e';
-    const String editRecordingScreenshot = 'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8ea99003d6d880dac/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGVhYTRkMjdkZTkzYzQ3YzciLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGVhOTkwMDNkNmQ4ODBkYWMiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjkiLCJpYXQiOjE3OTE1NTIxNjR9.GCQbHrMJ1iSU9WJgPpObUvNCIYReZ9nTmSmgG4yrnSA&project=696ddda6001b28f2352e';
+    const String loginScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac79b09003d2ff593ce/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjNzliM2VjZGE3OGE1NTNiNGIiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjNzliMDkwMDNkMmZmNTkzY2UiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjIiLCJpYXQiOjE3OTE0NjYzMDJ9.bEafq52kBHWlb72qGE43xQWAnJ1kqxR56kkk02m_a7s&project=696ddda6001b28f2352e';
+    const String sessionScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8b9a2001a8cb23c24/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGZhNjk1ZTExZjljNDY2NjUiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGI5YTIwMDFhOGNiMjNjMjQiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjMiLCJpYXQiOjE3OTE1NTYyMDF9.GC-xlfmqOA0EWxtItPDhiQKlThA0jYYm0SaOY22cAW4&project=696ddda6001b28f2352e';
+    const String editAirScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8ba5d001680340d8e/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGJhNjZlZjJjZjQxY2MzYWEiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGJhNWQwMDE2ODAzNDBkOGUiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjQiLCJpYXQiOjE3OTE1Mzk4MTR9.eAXVukmI3HPpM2_vtYhnffjWgU2oS_zkf2u_EWpJ6eM&project=696ddda6001b28f2352e';
+    const String clientsScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e90a0012b85a0116/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5MzZjMWFlYjYyMTcwOGIiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU5MGEwMDEyYjg1YTAxMTYiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjgiLCJpYXQiOjE3OTE1NTE3OTh9.w7OYyG95BjbfPZRMulYG4Nc3xsT0wsSvafrILwLdXZc&project=696ddda6001b28f2352e';
+    const String templatesScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e8cf0022b88eb4b5/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5YzJhOTFmODBjOTQ1OTgiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU4Y2YwMDIyYjg4ZWI0YjUiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjciLCJpYXQiOjE3OTE1NTE5Mzh9.XwSmgLVcgV88NKmWv0WGcISuB-n6LVBAc67ix_-SWYo&project=696ddda6001b28f2352e';
+    const String profileScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e8800025b9b0723e/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5ZjBlMWM3NTg5MTM4NjAiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU4ODAwMDI1YjliMDcyM2UiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjYiLCJpYXQiOjE3OTE1NTE5ODR9.XlXyeOLRJRRyV2yXf9Gicx45f7V-EniKQSNZiHOCpW8&project=696ddda6001b28f2352e';
+    const String editAIRScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8e8800025b9b0723e/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGU5ZjBlMWM3NTg5MTM4NjAiLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGU4ODAwMDI1YjliMDcyM2UiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjYiLCJpYXQiOjE3OTE1NTE5ODR9.XlXyeOLRJRRyV2yXf9Gicx45f7V-EniKQSNZiHOCpW8&project=696ddda6001b28f2352e';
+    const String editRecordingScreenshot =
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/680cd737001f208054fb/files/6ac8ea99003d6d880dac/preview?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbklkIjoiNmFjOGVhYTRkMjdkZTkzYzQ3YzciLCJyZXNvdXJjZUlkIjoiNjgwY2Q3MzcwMDFmMjA4MDU0ZmI6NmFjOGVhOTkwMDNkNmQ4ODBkYWMiLCJyZXNvdXJjZVR5cGUiOiJmaWxlcyIsInJlc291cmNlSW50ZXJuYWxJZCI6IjY4MTAzOjkiLCJpYXQiOjE3OTE1NTIxNjR9.GCQbHrMJ1iSU9WJgPpObUvNCIYReZ9nTmSmgG4yrnSA&project=696ddda6001b28f2352e';
     // const String Screenshot = '';
     // const String Screenshot = '';
-
-
 
     const String helpAirStudio =
-
-    '''An AIR (Art Intervention Recording) is a video of the artwork created by an Art Therapist's client together with their responses to a series of questions.  AIR Studio is an app developed to allow Art Therapists to produce AIRs with the minimum of effort, handling all aspects of the creation of the desired video.
+        '''An AIR (Art Intervention Recording) is a video of the artwork created by an Art Therapist's client together with their responses to a series of questions.  AIR Studio is an app developed to allow Art Therapists to produce AIRs with the minimum of effort, handling all aspects of the creation of the desired video.
 <br>
 <img style="width: 50%; height: 50%; float:right" src="${loginScreenshot}">
 <br><br>1. Start on the 'Login' page: click on 'Create account', enter your email address and a password.  You will be directed to the 'Profile' page where you should enter name (as you wish it to be displayed in the app).
@@ -187,7 +193,7 @@ If you click on the chexkbox labelled "Store AIRs in cloud", then each time you 
 <br><br>8. Each AIR is composed of a series of steps, each step is labeled with a question (defined in the template chosen in the creation of the AIR)
 <br><br>9. For each step, take a photo of the client's artwork, ask the client the question amd click on the microphone icon to record their response.
 <br><br>10. Click the 'Select photo' button and choose the image from the phone's photo gallery.
-<br><br>11. You can click the 'Transcribe' button to see your client's words as text.  Please be aware that this may take some time.
+<br><br>11. You can click the 'Transcribe' button to see your client's words as text.  Please be aware that this may take some time.  When the transcription is complete, the text will be in the phone's clipboard and you will be able to paste this into any other application.
 <br><br>12. You can also click the 'Edit recording' button if you wish to trim the audio recording.
 <img style="width: 50%; height: 50%; float:right" src="${editRecordingScreenshot}">
 <br><br>13. On returning to the 'AIRs' page, you can click the 'Make video' button which will create a video from the recordings and images (this can take several minutes).
@@ -203,9 +209,10 @@ If you click on the chexkbox labelled "Store AIRs in cloud", then each time you 
       //   softWrap: true,
       //   style: kPanelTextStyleSmaller,
       // );
-      return HtmlWidget(helpAirStudio,textStyle: TextStyle(fontSize: 15),);
-
-
+      return HtmlWidget(
+        helpAirStudio,
+        textStyle: TextStyle(fontSize: 15),
+      );
     }
 
     return Scaffold(

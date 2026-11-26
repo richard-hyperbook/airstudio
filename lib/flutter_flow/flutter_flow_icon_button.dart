@@ -92,7 +92,7 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
 
   Widget smartIconButton(ButtonStyle style) {
     return IconButton(
-//disabledColor: Colors.red,
+   disabledColor: Colors.red,
       icon: (widget.showLoadingIndicator && loading)
           ? SizedBox(
               width: iconSize,
