@@ -3,25 +3,14 @@ import 'dart:ui' as ui;
 
 import 'package:airstudio/session_display/session_display_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:provider/provider.dart';
 
-import '/../custom_code/widgets/email_sender.dart';
 import '/../custom_code/widgets/toast.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
 //import '/backend/push_notifications/push_notifications_util.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import '/flutter_flow/flutter_flow_icon_button.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import 'session_display_model.dart';
-import '../../app_state.dart';
-import '/app_state.dart';
+
 // import 'package:flutter_intro/flutter_intro.dart';
-import '/custom_code/widgets/permissions.dart';
+
 export 'session_display_model.dart';
 import 'dart:math';
 import '../../appwrite_interface.dart';

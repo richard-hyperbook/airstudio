@@ -2,8 +2,8 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-class FFButtonOptions {
-  const FFButtonOptions({
+class AirUtilOptions {
+  const AirUtilOptions({
     this.textStyle,
     this.elevation,
     this.height,
@@ -62,7 +62,7 @@ class FFButtonWidget extends StatefulWidget {
   final Widget? icon;
   final IconData? iconData;
   final Function()? onPressed;
-  final FFButtonOptions options;
+  final AirUtilOptions options;
   final bool showLoadingIndicator;
   final String? tooltipMessage;
 

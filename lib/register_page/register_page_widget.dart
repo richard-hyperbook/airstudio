@@ -49,7 +49,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
 
     return Title(
         title: 'registerPage',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+        color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
           backgroundColor: Colors.white,
@@ -63,7 +63,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                     children: <Widget>[
                       Text(
                         'Register',
-                        style: FlutterFlowTheme.of(context).displaySmall,
+                        style: AirUtilTheme.of(context).displaySmall,
                       ),
                     ],
                   ),
@@ -79,7 +79,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                               0.0, 4.0, 70.0, 0.0),
                           child: Text(
                             'Create an account below, by entering your information.',
-                            style: FlutterFlowTheme.of(context).bodyMedium,
+                            style: AirUtilTheme.of(context).bodyMedium,
                           ),
                         ),
                       ),
@@ -99,20 +99,20 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                             controller: _model.inputNormalController,
                             decoration: InputDecoration(
                               labelText: 'Email Address',
-                              labelStyle: FlutterFlowTheme.of(context)
+                              labelStyle: AirUtilTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
                                     color:
-                                        FlutterFlowTheme.of(context).secondary,
+                                        AirUtilTheme.of(context).secondary,
                                   ),
                               hintText: 'Enter your email address...',
-                              hintStyle: FlutterFlowTheme.of(context)
+                              hintStyle: AirUtilTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
                                     color:
-                                        FlutterFlowTheme.of(context).secondary,
+                                        AirUtilTheme.of(context).secondary,
                                   ),
                               enabledBorder: OutlineInputBorder(
                                 borderSide: const BorderSide(
@@ -143,11 +143,11 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                             ),
-                            style: FlutterFlowTheme.of(context)
+                            style: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: FlutterFlowTheme.of(context).primary,
+                                  color: AirUtilTheme.of(context).primary,
                                 ),
                             keyboardType: TextInputType.emailAddress,
                             validator: _model.inputNormalControllerValidator
@@ -169,18 +169,18 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                           obscureText: !_model.passwordVisibility1,
                           decoration: InputDecoration(
                             labelText: 'Password',
-                            labelStyle: FlutterFlowTheme.of(context)
+                            labelStyle: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: FlutterFlowTheme.of(context).secondary,
+                                  color: AirUtilTheme.of(context).secondary,
                                 ),
                             hintText: 'Enter Password',
-                            hintStyle: FlutterFlowTheme.of(context)
+                            hintStyle: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: FlutterFlowTheme.of(context).secondary,
+                                  color: AirUtilTheme.of(context).secondary,
                                 ),
                             enabledBorder: OutlineInputBorder(
                               borderSide: const BorderSide(
@@ -220,13 +220,13 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                 _model.passwordVisibility1
                                     ? Icons.visibility_outlined
                                     : Icons.visibility_off_outlined,
-                                color: FlutterFlowTheme.of(context).secondary,
+                                color: AirUtilTheme.of(context).secondary,
                                 size: 20.0,
                               ),
                             ),
                           ),
                           style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
+                              AirUtilTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Rubik',
                                     color: const Color(0xFF14181B),
                                   ),
@@ -248,18 +248,18 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                           obscureText: !_model.passwordVisibility2,
                           decoration: InputDecoration(
                             labelText: 'Confirm Password',
-                            labelStyle: FlutterFlowTheme.of(context)
+                            labelStyle: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: FlutterFlowTheme.of(context).secondary,
+                                  color: AirUtilTheme.of(context).secondary,
                                 ),
                             hintText: 'Enter Password',
-                            hintStyle: FlutterFlowTheme.of(context)
+                            hintStyle: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: FlutterFlowTheme.of(context).secondary,
+                                  color: AirUtilTheme.of(context).secondary,
                                 ),
                             enabledBorder: OutlineInputBorder(
                               borderSide: const BorderSide(
@@ -299,15 +299,15 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                 _model.passwordVisibility2
                                     ? Icons.visibility_outlined
                                     : Icons.visibility_off_outlined,
-                                color: FlutterFlowTheme.of(context).secondary,
+                                color: AirUtilTheme.of(context).secondary,
                                 size: 20.0,
                               ),
                             ),
                           ),
                           style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
+                              AirUtilTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Rubik',
-                                    color: FlutterFlowTheme.of(context).primary,
+                                    color: AirUtilTheme.of(context).primary,
                                   ),
                           validator: _model
                               .confirmPasswordTextControllerValidator
@@ -372,16 +372,16 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                               ));
                         },
                         text: 'Create Account',
-                        options: FFButtonOptions(
+                        options: AirUtilOptions(
                           width: 230.0,
                           height: 50.0,
                           padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
                           iconPadding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).primary,
+                          color: AirUtilTheme.of(context).primary,
                           textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
+                              AirUtilTheme.of(context).titleSmall.override(
                                     fontFamily: 'Rubik',
                                     color: Colors.white,
                                     fontWeight: FontWeight.w500,

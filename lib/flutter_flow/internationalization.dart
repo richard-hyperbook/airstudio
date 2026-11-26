@@ -4,13 +4,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const String _kLocaleStorageKey = '__locale_key__';
 
-class FFLocalizations {
-  FFLocalizations(this.locale);
+class AirUtilLocalizations {
+  AirUtilLocalizations(this.locale);
 
   final Locale locale;
 
-  static FFLocalizations of(BuildContext context) =>
-      Localizations.of<FFLocalizations>(context, FFLocalizations)!;
+  static AirUtilLocalizations of(BuildContext context) =>
+      Localizations.of<AirUtilLocalizations>(context, AirUtilLocalizations)!;
 
   static List<String> languages() => <String>['en'];
 
@@ -75,13 +75,13 @@ class FFLocalizations {
   };
 }
 
-class FFLocalizationsDelegate extends LocalizationsDelegate<FFLocalizations> {
+class FFLocalizationsDelegate extends LocalizationsDelegate<AirUtilLocalizations> {
   const FFLocalizationsDelegate();
 
   @override
   bool isSupported(Locale locale) {
     final String language = locale.toString();
-    return FFLocalizations.languages().contains(
+    return AirUtilLocalizations.languages().contains(
       language.endsWith('_')
           ? language.substring(0, language.length - 1)
           : language,
@@ -89,8 +89,8 @@ class FFLocalizationsDelegate extends LocalizationsDelegate<FFLocalizations> {
   }
 
   @override
-  Future<FFLocalizations> load(Locale locale) =>
-      SynchronousFuture<FFLocalizations>(FFLocalizations(locale));
+  Future<AirUtilLocalizations> load(Locale locale) =>
+      SynchronousFuture<AirUtilLocalizations>(AirUtilLocalizations(locale));
 
   @override
   bool shouldReload(FFLocalizationsDelegate old) => false;

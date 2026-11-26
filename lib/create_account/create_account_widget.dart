@@ -2,7 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../custom_code/widgets/permissions.dart';
+
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
@@ -57,14 +57,14 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
 
     return Title(
       title: 'createAccount',
-      color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+      color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
       child: Scaffold(
         key: scaffoldKey,
         backgroundColor: const Color(0xFF262D34),
         appBar: AppBar(
           title: Text('Create Account',
               style: TextStyle(color: Colors.white)),
-          backgroundColor: FlutterFlowTheme.of(context).primary,
+          backgroundColor: AirUtilTheme.of(context).primary,
           iconTheme: IconThemeData(color: Colors.white),
         ),
         body: Container(
@@ -113,7 +113,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                           overflow: TextOverflow.fade,
                           //   style: FlutterFlowTheme.of(context)
                           //      .headlineMedium,),
-                          style: FlutterFlowTheme.of(
+                          style: AirUtilTheme.of(
                             context,
                           ).displaySmall,
                           ),
@@ -132,7 +132,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                   child:  Container(
                     width: MediaQuery.sizeOf(context).width * 0.9,
                     decoration: BoxDecoration(
-                      color: FlutterFlowTheme.of(context).white,
+                      color: AirUtilTheme.of(context).white,
                       borderRadius: BorderRadius.circular(16.0),
                     ),
                     child: Padding(
@@ -157,7 +157,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                 Expanded(
                                   child: AutoSizeText(
                                     'Get Started with AIR Studio',
-                                    style: FlutterFlowTheme.of(
+                                    style: AirUtilTheme.of(
                                       context,
                                     ).displaySmall ,
                                   ),
@@ -211,14 +211,14 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     controller: _model.emailAddressController,
                                     decoration: InputDecoration(
                                       labelText: 'Email Address',
-                                      labelStyle: FlutterFlowTheme.of(context)
+                                      labelStyle: AirUtilTheme.of(context)
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
                                             color: const Color(0xFF95A1AC),
                                           ),
                                       hintText: 'Enter your email here...',
-                                      hintStyle: FlutterFlowTheme.of(context)
+                                      hintStyle: AirUtilTheme.of(context)
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
@@ -261,7 +261,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         ),
                                       ),
                                       filled: true,
-                                      fillColor: FlutterFlowTheme.of(
+                                      fillColor: AirUtilTheme.of(
                                         context,
                                       ).white,
                                       contentPadding:
@@ -272,7 +272,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             24.0,
                                           ),
                                     ),
-                                    style: FlutterFlowTheme.of(context)
+                                    style: AirUtilTheme.of(context)
                                         .bodyMedium
                                         .override(
                                           fontFamily: 'Rubik',
@@ -302,14 +302,14 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     obscureText: !_model.passwordVisibility,
                                     decoration: InputDecoration(
                                       labelText: 'Password',
-                                      labelStyle: FlutterFlowTheme.of(context)
+                                      labelStyle: AirUtilTheme.of(context)
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
                                             color: const Color(0xFF95A1AC),
                                           ),
                                       hintText: 'Enter your password here...',
-                                      hintStyle: FlutterFlowTheme.of(context)
+                                      hintStyle: AirUtilTheme.of(context)
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
@@ -352,7 +352,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         ),
                                       ),
                                       filled: true,
-                                      fillColor: FlutterFlowTheme.of(
+                                      fillColor: AirUtilTheme.of(
                                         context,
                                       ).white,
                                       contentPadding:
@@ -375,7 +375,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             : kIconNotVisible,
                                       ),
                                     ),
-                                    style: FlutterFlowTheme.of(context)
+                                    style: AirUtilTheme.of(context)
                                         .bodyMedium
                                         .override(
                                           fontFamily: 'Rubik',
@@ -504,7 +504,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     );
                                   },
                                   text: 'Create Account',
-                                  options: FFButtonOptions(
+                                  options: AirUtilOptions(
                                     width: 170.0,
                                     height: 50.0,
                                     padding:
@@ -521,8 +521,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                           0.0,
                                           0.0,
                                         ),
-                                    color: FlutterFlowTheme.of(context).primary,
-                                    textStyle: FlutterFlowTheme.of(context)
+                                    color: AirUtilTheme.of(context).primary,
+                                    textStyle: AirUtilTheme.of(context)
                                         .titleSmall
                                         .override(
                                           fontFamily: 'Rubik',
@@ -577,7 +577,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                 );
                               },
                               text: 'Login',
-                              options: FFButtonOptions(
+                              options: AirUtilOptions(
                                 width: 170.0,
                                 height: 40.0,
                                 padding: const EdgeInsetsDirectional.fromSTEB(
@@ -593,12 +593,12 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                       0.0,
                                       0.0,
                                     ),
-                                color: FlutterFlowTheme.of(context).white,
-                                textStyle: FlutterFlowTheme.of(context)
+                                color: AirUtilTheme.of(context).white,
+                                textStyle: AirUtilTheme.of(context)
                                     .titleSmall
                                     .override(
                                       fontFamily: 'Rubik',
-                                      color: FlutterFlowTheme.of(
+                                      color: AirUtilTheme.of(
                                         context,
                                       ).primary,
                                     ),

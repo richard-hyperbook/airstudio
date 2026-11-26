@@ -23,7 +23,7 @@ export 'package:page_transition/page_transition.dart';
 export '../app_state.dart';
 export 'custom_icons.dart' show FFIcons;
 export 'flutter_flow_model.dart';
-export 'internationalization.dart' show FFLocalizations;
+export 'internationalization.dart' show AirUtilLocalizations;
 // export 'lat_lng.dart';
 export 'nav/nav.dart';
 export 'place.dart';

@@ -56,11 +56,11 @@ Widget insertMenu(
 {required BuildContext context, required MenuDetails? menuDetails, required Function? externalSetState, String? caption, double? width, double? height}) {
   return MenuAnchor(
     builder: (BuildContext context, MenuController controller, Widget? child) {
-      return FlutterFlowIconButton(
+      return AirUtilIconButton(
         //enabled: (currentUser != null),
         fillColor: Colors.white,
         tooltipMessage: 'Menu',
-        borderColor: (caption == null) ? FlutterFlowTheme.of(context).primary : Colors.transparent,
+        borderColor: (caption == null) ? AirUtilTheme.of(context).primary : Colors.transparent,
         buttonWidth: width ?? kIconButtonWidth - 50,
         borderRadius: (caption == null) ? 30 : 30,
         borderWidth: 1,
@@ -86,7 +86,7 @@ Widget insertMenu(
       (int index) => MenuItemButton(
         leadingIcon: menuDetails.menuIconList[index],
         style: ButtonStyle(
-            backgroundColor: WidgetStateProperty.all(FlutterFlowTheme.of(context).tertiaryBackground)),
+            backgroundColor: WidgetStateProperty.all(AirUtilTheme.of(context).tertiaryBackground)),
                // WidgetStateProperty.all(menuDetails.menuColorList[index])),
         onPressed: () {
           externalSetState!(() {

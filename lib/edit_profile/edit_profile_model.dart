@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 
-class EditProfileModel extends FlutterFlowModel {
+class EditProfileModel extends AirUtilModel {
   ///  State fields for stateful widgets in this page.
 
   bool isDataUploading = false;

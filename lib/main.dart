@@ -90,7 +90,7 @@ void main() async {
   }*/
   print('(AAU5)');
 
-   await FlutterFlowTheme.initialize();
+   await AirUtilTheme.initialize();
 
    print('(SU8)${globalSharedPrefs}');
   print('(AAU6)');
@@ -132,7 +132,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   Locale? _locale;
-  ThemeMode _themeMode = FlutterFlowTheme.themeMode;
+  ThemeMode _themeMode = AirUtilTheme.themeMode;
 
   // late Stream<BaseAuthUser> userStream;
 

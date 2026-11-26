@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:provider/provider.dart';
+
 
 import '/../custom_code/widgets/email_sender.dart';
 import '/../custom_code/widgets/toast.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
 //import '/backend/push_notifications/push_notifications_util.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
+
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -17,7 +15,7 @@ import 'session_step_display_model.dart';
 import '../../app_state.dart';
 import '/app_state.dart';
 // import 'package:flutter_intro/flutter_intro.dart';
-import '/custom_code/widgets/permissions.dart';
+
 export 'session_step_display_model.dart';
 import 'dart:math';
 import '../../appwrite_interface.dart';
@@ -183,7 +181,7 @@ class _SessionStepDisplayWidgetState
   }
 
   Widget editRecordingsButton(SessionStepsRecord sessionStep, int index) {
-    return FlutterFlowIconButton(
+    return AirUtilIconButton(
         showLoadingIndicator: true,
         caption: 'Edit recording',
         //captionFontSize: basicFontSize,
@@ -252,7 +250,7 @@ class _SessionStepDisplayWidgetState
         height: kSessionStepCardHeight,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(16)),
-          color: FlutterFlowTheme.of(context).secondaryBackground,
+          color: AirUtilTheme.of(context).secondaryBackground,
           boxShadow: [
             BoxShadow(
               blurRadius: 15.0,
@@ -261,7 +259,7 @@ class _SessionStepDisplayWidgetState
             ),
           ],
           border: Border.all(
-            color: FlutterFlowTheme.of(context).lineColor,
+            color: AirUtilTheme.of(context).lineColor,
             width: 1.0,
           ),
         ),
@@ -276,7 +274,7 @@ class _SessionStepDisplayWidgetState
               child: Text(
                 'Step: ${(index + 1).toString()}',
                 softWrap: false,
-                style: FlutterFlowTheme.of(context).bodyMedium,
+                style: AirUtilTheme.of(context).bodyMedium,
               ),
             ),
             // SingleChildScrollView(
@@ -288,7 +286,7 @@ class _SessionStepDisplayWidgetState
             Text(
               softWrap: true,
               'Question: ${sessionStep.question}',
-              style: FlutterFlowTheme.of(context).bodyMedium,
+              style: AirUtilTheme.of(context).bodyMedium,
             ),
             RecordPlay(title: 'AirStudio', sessionStep: sessionStep),
             Row(
@@ -297,7 +295,7 @@ class _SessionStepDisplayWidgetState
                   children: [
                     editRecordingsButton(sessionStep, index),
                     SizedBox(height: kIconButtonGap),
-                    FlutterFlowIconButton(
+                    AirUtilIconButton(
                       showLoadingIndicator: true,
                       caption: 'Select photo',
                       // captionFontSize: basicFontSize,
@@ -325,7 +323,7 @@ class _SessionStepDisplayWidgetState
                       },
                     ),
                     SizedBox(height: kIconButtonGap),
-                    FlutterFlowIconButton(
+                    AirUtilIconButton(
                       showLoadingIndicator: true,
                       caption: 'Transcribe',
                       // captionFontSize: basicFontSize,
@@ -371,7 +369,7 @@ class _SessionStepDisplayWidgetState
                                                 0.85,
                                             child: Text(
                                                 transcribedString?? 'TRANSCRIPTION FAILED',
-                                                style: FlutterFlowTheme.of(context)
+                                                style: AirUtilTheme.of(context)
                                                     .bodyMedium)),
                                       ),
                                     );
@@ -568,7 +566,7 @@ class _SessionStepDisplayWidgetState
           Icon backIcon = Icon(Icons.arrow_left, size: 50, color: Colors.black);
           return Title(
             title: 'Edit AIR',
-            color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+            color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
             child: Scaffold(
               key: scaffoldKey,
               backgroundColor: const Color(0xFFF5F5F5),
@@ -612,11 +610,11 @@ class _SessionStepDisplayWidgetState
                       print('(FF99)');
                       Navigator.pop(context);
                     }),*/
-                backgroundColor: FlutterFlowTheme.of(context).primary,
+                backgroundColor: AirUtilTheme.of(context).primary,
                 automaticallyImplyLeading: false,
                 title: Text(
                   'Edit AIR',
-                  style: FlutterFlowTheme.of(context).headlineMedium.override(
+                  style: AirUtilTheme.of(context).headlineMedium.override(
                     fontFamily: 'Rubik',
                     color: Colors.white,
                     fontSize: 22.0,
@@ -638,7 +636,7 @@ class _SessionStepDisplayWidgetState
                   width: MediaQuery.sizeOf(context).width * 1.0,
                   height: MediaQuery.sizeOf(context).height,
                   decoration: BoxDecoration(
-                    color: FlutterFlowTheme.of(context).secondaryBackground,
+                    color: AirUtilTheme.of(context).secondaryBackground,
                   ),
                   child: SingleChildScrollView(
                     // controller: hyperbookDisplayscrollController,
@@ -664,7 +662,7 @@ class _SessionStepDisplayWidgetState
                                   'Client: ${sessions![currentSessionIndex].clientDisplayName}',
                                   softWrap: false,
                                   style:
-                                  FlutterFlowTheme.of(context).bodyMedium,
+                                  AirUtilTheme.of(context).bodyMedium,
                                 ),
                               )),
                           Padding(
@@ -683,7 +681,7 @@ class _SessionStepDisplayWidgetState
                                   softWrap: false,
                                   'Date: ${(DateFormat.yMMMd().format(sessions![currentSessionIndex].$createdAt!))}',
                                   style:
-                                  FlutterFlowTheme.of(context).bodyMedium,
+                                  AirUtilTheme.of(context).bodyMedium,
                                 ),
                               )),
                           Padding(
@@ -1102,7 +1100,7 @@ class _RecordPlayState extends State<RecordPlay> {
                   );
                 }
               },
-              options: FFButtonOptions(
+              options: AirUtilOptions(
                 //width: 200.0,
                 height: 30.0,
                 padding: const EdgeInsetsDirectional.fromSTEB(
@@ -1117,10 +1115,10 @@ class _RecordPlayState extends State<RecordPlay> {
                   0.0,
                   0.0,
                 ),
-                color: FlutterFlowTheme.of(
+                color: AirUtilTheme.of(
                   context,
                 ).primary,
-                textStyle: FlutterFlowTheme.of(
+                textStyle: AirUtilTheme.of(
                   context,
                 ).titleSmall.override(
                   fontFamily: 'Rubik',
@@ -1145,7 +1143,7 @@ class _RecordPlayState extends State<RecordPlay> {
             child: FFButtonWidget(
               text: 'loadDB',
               onPressed: () async {},
-              options: FFButtonOptions(
+              options: AirUtilOptions(
                 //width: 200.0,
                 height: 30.0,
                 padding: const EdgeInsetsDirectional.fromSTEB(
@@ -1160,10 +1158,10 @@ class _RecordPlayState extends State<RecordPlay> {
                   0.0,
                   0.0,
                 ),
-                color: FlutterFlowTheme.of(
+                color: AirUtilTheme.of(
                   context,
                 ).primary,
-                textStyle: FlutterFlowTheme.of(
+                textStyle: AirUtilTheme.of(
                   context,
                 ).titleSmall.override(
                   fontFamily: 'Rubik',

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 
-class SettingsModel extends FlutterFlowModel {
+class SettingsModel extends AirUtilModel {
   /// Initialization and disposal methods.
 
   @override

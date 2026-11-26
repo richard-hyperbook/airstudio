@@ -4,15 +4,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 // import '/backend/push_notifications/push_notifications_util.dart';
 
 // import '/backend/backend.dart';
-import 'flutter_flow/flutter_flow_util.dart';
-import '../../custom_code/widgets/permissions.dart';
-import '../../flutter_flow/random_data_util.dart' as random_data;
-import '../../custom_code/widgets/toast.dart';
-import 'flutter_flow/flutter_flow_theme.dart';
+
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 98;
+final int versionNumber = 99;
 
 
 late SharedPreferences globalSharedPrefs;

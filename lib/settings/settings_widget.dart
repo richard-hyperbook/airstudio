@@ -40,7 +40,7 @@ class _SettingsWidgetState extends State<SettingsWidget> {
 
     return Title(
         title: 'settings',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+        color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
           backgroundColor: Colors.white,
@@ -48,11 +48,11 @@ class _SettingsWidgetState extends State<SettingsWidget> {
             leading: BackButton(
                 color: Colors.white
             ),
-            backgroundColor: FlutterFlowTheme.of(context).primary,
+            backgroundColor: AirUtilTheme.of(context).primary,
             automaticallyImplyLeading: false,
             title: Text(
               'Settings',
-              style: FlutterFlowTheme.of(context).headlineMedium.override(
+              style: AirUtilTheme.of(context).headlineMedium.override(
                     fontFamily: 'Rubik',
                     color: Colors.white,
                     fontSize: 22.0,

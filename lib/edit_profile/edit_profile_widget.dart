@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 // import '/backend/backend.dart';
 // import '/backend/firebase_storage/storage.dart';
 import '../localDB.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
+
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -90,14 +90,14 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
               controller: _model.textController,
               decoration: InputDecoration(
                 labelText: 'Full Name',
-                labelStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+                labelStyle: AirUtilTheme.of(context).bodyMedium.override(
                       fontFamily: 'Lexend Deca',
                       color: const Color(0xFF95A1AC),
                       fontSize: 14.0,
                       fontWeight: FontWeight.normal,
                     ),
                 hintText: 'Your full name...',
-                hintStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+                hintStyle: AirUtilTheme.of(context).bodyMedium.override(
                       fontFamily: 'Lexend Deca',
                       color: const Color(0xFF95A1AC),
                       fontSize: 14.0,
@@ -136,7 +136,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                 contentPadding:
                     const EdgeInsetsDirectional.fromSTEB(20.0, 24.0, 0.0, 24.0),
               ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
+              style: AirUtilTheme.of(context).bodyMedium.override(
                     fontFamily: 'Lexend Deca',
                     color: const Color(0xFF14181B),
                     fontSize: 14.0,
@@ -149,10 +149,10 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
           if (functions.returnFalse())
             Text(
               'Role: ',
-              style: FlutterFlowTheme.of(context).bodyMedium,
+              style: AirUtilTheme.of(context).bodyMedium,
             ),
           if (functions.returnFalse())
-            FlutterFlowDropDown<String>(
+            AirUtilDropDown<String>(
               controller: _model.dropDownValueController ??=
                   FormFieldController<String>(
                 _model.dropDownValue ??= 'Reader',
@@ -162,7 +162,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                   setState(() => _model.dropDownValue = val),
               width: 180.0,
               height: 50.0,
-              textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+              textStyle: AirUtilTheme.of(context).bodyMedium.override(
                     fontFamily: 'Rubik',
                     color: Colors.black,
                   ),
@@ -187,7 +187,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                   child: Text(
                     'Select Chapter colours',
                     textAlign: TextAlign.start,
-                    style: FlutterFlowTheme.of(context).headlineSmall,
+                    style: AirUtilTheme.of(context).headlineSmall,
                   ),
                 ),
                 /*AuthUserStreamWidget(
@@ -380,16 +380,16 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         }
                       },
                       text: 'Save Changes',
-                      options: FFButtonOptions(
+                      options: AirUtilOptions(
                         width: 340.0,
                         height: 60.0,
                         padding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 0.0, 0.0, 0.0),
                         iconPadding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 0.0, 0.0, 0.0),
-                        color: FlutterFlowTheme.of(context).primary,
+                        color: AirUtilTheme.of(context).primary,
                         textStyle:
-                            FlutterFlowTheme.of(context).titleSmall.override(
+                            AirUtilTheme.of(context).titleSmall.override(
                                   fontFamily: 'Lexend Deca',
                                   color: Colors.white,
                                   fontSize: 16.0,

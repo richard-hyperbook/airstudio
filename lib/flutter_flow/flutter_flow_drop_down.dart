@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 
 import 'form_field_controller.dart';
 
-class FlutterFlowDropDown<T> extends StatefulWidget {
-  const FlutterFlowDropDown({super.key, 
+class AirUtilDropDown<T> extends StatefulWidget {
+  const AirUtilDropDown({super.key,
     required this.controller,
     this.hintText,
     this.searchHintText,
@@ -51,10 +51,10 @@ class FlutterFlowDropDown<T> extends StatefulWidget {
   final bool isSearchable;
 
   @override
-  State<FlutterFlowDropDown<T>> createState() => _FlutterFlowDropDownState<T>();
+  State<AirUtilDropDown<T>> createState() => _AirUtilDropDownState<T>();
 }
 
-class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
+class _AirUtilDropDownState<T> extends State<AirUtilDropDown<T>> {
   final TextEditingController _textEditingController = TextEditingController();
 
   void Function() get listener =>

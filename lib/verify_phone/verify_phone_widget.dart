@@ -46,7 +46,7 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
 
     return Title(
         title: 'verifyPhone',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+        color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
           backgroundColor: Colors.white,
@@ -56,7 +56,7 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
             ),
             backgroundColor: Colors.transparent,
             iconTheme:
-                IconThemeData(color: FlutterFlowTheme.of(context).secondary),
+                IconThemeData(color: AirUtilTheme.of(context).secondary),
             actions: [],
             centerTitle: true,
             elevation: 0.0,
@@ -71,9 +71,9 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
                       Text(
                         'Verify Phone',
                         style:
-                            FlutterFlowTheme.of(context).displaySmall.override(
+                            AirUtilTheme.of(context).displaySmall.override(
                                   fontFamily: 'Montserrat',
-                                  color: FlutterFlowTheme.of(context).primary,
+                                  color: AirUtilTheme.of(context).primary,
                                 ),
                       ),
                     ],
@@ -89,7 +89,7 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
                               0.0, 4.0, 70.0, 0.0),
                           child: Text(
                             'Please enter the code that you received via text message (SMS).',
-                            style: FlutterFlowTheme.of(context).bodyMedium,
+                            style: AirUtilTheme.of(context).bodyMedium,
                           ),
                         ),
                       ),
@@ -108,20 +108,20 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
                             controller: _model.smsCodeTextFieldController,
                             decoration: InputDecoration(
                               labelText: 'Enter Code ',
-                              labelStyle: FlutterFlowTheme.of(context)
+                              labelStyle: AirUtilTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
                                     color:
-                                        FlutterFlowTheme.of(context).secondary,
+                                        AirUtilTheme.of(context).secondary,
                                   ),
                               hintText: '000000',
-                              hintStyle: FlutterFlowTheme.of(context)
+                              hintStyle: AirUtilTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
                                     color:
-                                        FlutterFlowTheme.of(context).secondary,
+                                        AirUtilTheme.of(context).secondary,
                                   ),
                               enabledBorder: OutlineInputBorder(
                                 borderSide: const BorderSide(
@@ -152,11 +152,11 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                             ),
-                            style: FlutterFlowTheme.of(context)
+                            style: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: FlutterFlowTheme.of(context).primary,
+                                  color: AirUtilTheme.of(context).primary,
                                 ),
                             keyboardType: TextInputType.number,
                             validator: _model
@@ -210,16 +210,16 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
                               ));
                         },
                         text: 'Verify',
-                        options: FFButtonOptions(
+                        options: AirUtilOptions(
                           width: 140.0,
                           height: 50.0,
                           padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
                           iconPadding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).primary,
+                          color: AirUtilTheme.of(context).primary,
                           textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
+                              AirUtilTheme.of(context).titleSmall.override(
                                     fontFamily: 'Rubik',
                                     color: Colors.white,
                                     fontWeight: FontWeight.w500,

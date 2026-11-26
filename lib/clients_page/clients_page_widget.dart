@@ -125,16 +125,16 @@ class _ClientsPageWidgetState extends State<ClientsPageWidget> {
       key: scaffoldKey,
       appBar: AppBar(
           title: Text('Clients', style: TextStyle(color: Colors.white)),
-          backgroundColor: FlutterFlowTheme.of(context).primary,
+          backgroundColor: AirUtilTheme.of(context).primary,
           iconTheme: IconThemeData(color: Colors.white),
           actions:[
-            FlutterFlowIconButton(
+            AirUtilIconButton(
               caption: 'Add\nclient',
               buttonWidth: 105,
               enabled: true,
               fillColor: Colors.white,
               tooltipMessage: 'Add client',
-              borderColor: FlutterFlowTheme.of(context).primary,
+              borderColor: AirUtilTheme.of(context).primary,
               borderRadius: 30,
               borderWidth: 1,
               buttonSize: 50,
@@ -145,7 +145,7 @@ class _ClientsPageWidgetState extends State<ClientsPageWidget> {
             ),
           ]
       ),
-      backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+      backgroundColor: AirUtilTheme.of(context).secondaryBackground,
       body: _isLoading
           ? Center(child: CircularProgressIndicator())
           : ListView.builder(

@@ -12,7 +12,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import 'profile_page_model.dart';
 import '../../menu.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
+
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/form_field_controller.dart';
@@ -100,14 +100,14 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
               controller: _model.textControllerFullName,
               decoration: InputDecoration(
                 labelText: 'Full Name',
-                labelStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+                labelStyle: AirUtilTheme.of(context).bodyMedium.override(
                       fontFamily: 'Lexend Deca',
                       color: const Color(0xFF95A1AC),
                       fontSize: 14.0,
                       fontWeight: FontWeight.normal,
                     ),
                 hintText: 'Your full name...',
-                hintStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+                hintStyle: AirUtilTheme.of(context).bodyMedium.override(
                       fontFamily: 'Lexend Deca',
                       color: const Color(0xFF95A1AC),
                       fontSize: 14.0,
@@ -146,7 +146,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                 contentPadding:
                     const EdgeInsetsDirectional.fromSTEB(20.0, 24.0, 0.0, 0.0),
               ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
+              style: AirUtilTheme.of(context).bodyMedium.override(
                     fontFamily: 'Lexend Deca',
                     color: const Color(0xFF14181B),
                     fontSize: 14.0,
@@ -163,7 +163,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
             child: SizedBox(
               width: MediaQuery.sizeOf(context).width * 0.9,
               child: CheckboxListTile(
-                tileColor: FlutterFlowTheme.of(context).tertiaryBackground,
+                tileColor: AirUtilTheme.of(context).tertiaryBackground,
                 title: const Text('Store AIRs in cloud'),
                 value: currentUser!.archiveSessions ?? false,
                 onChanged: (bool? value) {
@@ -182,10 +182,10 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
           if (functions.returnFalse())
             Text(
               'Role: ',
-              style: FlutterFlowTheme.of(context).bodyMedium,
+              style: AirUtilTheme.of(context).bodyMedium,
             ),
           if (functions.returnFalse())
-            FlutterFlowDropDown<String>(
+            AirUtilDropDown<String>(
               controller: _model.dropDownValueController ??=
                   FormFieldController<String>(
                 _model.dropDownValue ??= 'Reader',
@@ -195,7 +195,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                   setState(() => _model.dropDownValue = val),
               width: 180.0,
               height: 50.0,
-              textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+              textStyle: AirUtilTheme.of(context).bodyMedium.override(
                     fontFamily: 'Rubik',
                     color: Colors.black,
                   ),
@@ -220,7 +220,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                   child: Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         0.0, 24.0, 0.0, 0.0),
-                    child: FlutterFlowIconButton(
+                    child: AirUtilIconButton(
                       buttonWidth: kSessionIconButtonWidth,
                       icon: Icon(Icons.save),
                       caption: 'Save changes',
@@ -290,7 +290,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
     // final UsersRecord profilePageUsersRecord = snapshot.data!;
     return Title(
         title: 'profilePage',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+        color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
             key: scaffoldKey,
             appBar: AppBar(
@@ -305,11 +305,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       context.pop();
                     }
                   }),
-              backgroundColor: FlutterFlowTheme.of(context).primary,
+              backgroundColor: AirUtilTheme.of(context).primary,
               automaticallyImplyLeading: true,
               title: Text(
                 'User Profile',
-                style: FlutterFlowTheme.of(context).headlineMedium.override(
+                style: AirUtilTheme.of(context).headlineMedium.override(
                       fontFamily: 'Rubik',
                       color: Colors.white,
                       fontSize: 22.0,
@@ -327,7 +327,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
               centerTitle: false,
               elevation: 2.0,
             ),
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: AirUtilTheme.of(context).secondaryBackground,
             body: SafeArea(
                 child: SingleChildScrollView(
               child: Column(
@@ -342,11 +342,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           currentUser!.displayName,
                           'Balla #1',
                         ),
-                        style: FlutterFlowTheme.of(context)
+                        style: AirUtilTheme.of(context)
                             .displaySmall
                             .override(
                               fontFamily: 'Lexend Deca',
-                              color: FlutterFlowTheme.of(context).primaryText,
+                              color: AirUtilTheme.of(context).primaryText,
                               fontSize: 24.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -364,11 +364,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             (currentUser!.userLevel == kUserLevelNotLoggedIn)
                                 ? 'Not logged in'
                                 : loggedInUser!.email,
-                            style: FlutterFlowTheme.of(context)
+                            style: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Lexend Deca',
-                                  color: FlutterFlowTheme.of(context).primary,
+                                  color: AirUtilTheme.of(context).primary,
                                   fontSize: 14.0,
                                   fontWeight: FontWeight.normal,
                                 ),
@@ -384,7 +384,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                               24.0, 24.0, 0.0, 0.0),
                           child: Text(
                             'Account Settings',
-                            style: FlutterFlowTheme.of(context)
+                            style: AirUtilTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Lexend Deca',
@@ -402,7 +402,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     Padding(
                         padding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 24.0, 0.0, 0.0),
-                        child: FlutterFlowIconButton(
+                        child: AirUtilIconButton(
                           buttonWidth: kSessionIconButtonWidth,
                           icon: Icon(Icons.password),
                           caption: 'Reset password',
@@ -430,7 +430,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          FlutterFlowIconButton(
+                          AirUtilIconButton(
                             tooltipMessage: 'Log out',
                             borderColor: Colors.transparent,
                             borderRadius: 0.0,
@@ -469,7 +469,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          FlutterFlowIconButton(
+                          AirUtilIconButton(
                             tooltipMessage: 'Delete account',
                             borderColor: Colors.transparent,
                             borderRadius: 0.0,
@@ -508,7 +508,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                                 decoration: InputDecoration(
                                                   labelText:
                                                       'Your email address',
-                                                  labelStyle: FlutterFlowTheme
+                                                  labelStyle: AirUtilTheme
                                                           .of(context)
                                                       .bodyMedium
                                                       .override(
@@ -522,7 +522,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                                       ),
                                                   hintText:
                                                       'Your email address...',
-                                                  hintStyle: FlutterFlowTheme
+                                                  hintStyle: AirUtilTheme
                                                           .of(context)
                                                       .bodyMedium
                                                       .override(
@@ -586,7 +586,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                                           20.0, 24.0, 0.0, 0.0),
                                                 ),
                                                 style:
-                                                    FlutterFlowTheme.of(context)
+                                                    AirUtilTheme.of(context)
                                                         .bodyMedium
                                                         .override(
                                                           fontFamily:

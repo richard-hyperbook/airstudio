@@ -118,7 +118,7 @@ class _Trimmer3State extends State<Trimmer3> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FlutterFlowIconButton(
+          AirUtilIconButton(
               showLoadingIndicator: true,
               caption: 'Restore original',
               // captionFontSize: basicFontSize,
@@ -149,10 +149,10 @@ class _Trimmer3State extends State<Trimmer3> {
           if (_selectedFilePath != null) ...[
             Text(
               'Recording length: ${widget.duration!.toStringAsFixed(2)} seconds',
-              style: FlutterFlowTheme.of(context).bodyMedium,
+              style: AirUtilTheme.of(context).bodyMedium,
             ),
             const SizedBox(height: 20),
-            Text('Start Time:', style: FlutterFlowTheme.of(context).bodyMedium),
+            Text('Start Time:', style: AirUtilTheme.of(context).bodyMedium),
             Slider(
               value: _startTime,
               min: 0,
@@ -165,7 +165,7 @@ class _Trimmer3State extends State<Trimmer3> {
                 });
               },
             ),
-            Text('End Time:', style: FlutterFlowTheme.of(context).bodyMedium),
+            Text('End Time:', style: AirUtilTheme.of(context).bodyMedium),
             Slider(
               value: _endTime,
               min: 0,
@@ -179,7 +179,7 @@ class _Trimmer3State extends State<Trimmer3> {
               },
             ),
             const SizedBox(height: 20),
-            FlutterFlowIconButton(
+            AirUtilIconButton(
               showLoadingIndicator: true,
               caption: 'Play selection',
               tooltipMessage: 'Play trimmed audio',
@@ -197,7 +197,7 @@ class _Trimmer3State extends State<Trimmer3> {
                     },
             ),
             const SizedBox(height: 20),
-            FlutterFlowIconButton(
+            AirUtilIconButton(
               showLoadingIndicator: true,
               caption: 'Save selection',
               tooltipMessage: 'Save trimmed audio',

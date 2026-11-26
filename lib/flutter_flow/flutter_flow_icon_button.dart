@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'flutter_flow_theme.dart';
 
-class FlutterFlowIconButton extends StatefulWidget {
-  const FlutterFlowIconButton({
+class AirUtilIconButton extends StatefulWidget {
+  const AirUtilIconButton({
     super.key,
     required this.icon,
     this.borderColor,
@@ -45,10 +45,10 @@ class FlutterFlowIconButton extends StatefulWidget {
   final double? captionFontSize;
 
   @override
-  State<FlutterFlowIconButton> createState() => _FlutterFlowIconButtonState();
+  State<AirUtilIconButton> createState() => _AirUtilIconButtonState();
 }
 
-class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
+class _AirUtilIconButtonState extends State<AirUtilIconButton> {
   bool loading = false;
   late double? iconSize;
   late Color? iconColor;
@@ -62,7 +62,7 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
   }
 
   @override
-  void didUpdateWidget(FlutterFlowIconButton oldWidget) {
+  void didUpdateWidget(AirUtilIconButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     _updateIcon();
   }
@@ -215,7 +215,7 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
                         color: ((widget.colorIfEnabled != null) &&
                                 (widget.enabled))
                             ? widget.colorIfEnabled
-                            : FlutterFlowTheme.of(context).tertiaryBackground),
+                            : AirUtilTheme.of(context).tertiaryBackground),
                     child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [

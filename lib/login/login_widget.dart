@@ -6,12 +6,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 // import '/auth/firebase_auth/auth_util.dart';
-import '/custom_code/actions/index.dart' as actions;
-import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '../../custom_code/widgets/permissions.dart';
+
 import 'login_model.dart';
 import '/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart';
@@ -173,7 +171,7 @@ class _LoginWidgetState extends State<LoginWidget> {
     print('(FX3)${currentUser}');
     return Title(
         title: 'login',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+        color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
           resizeToAvoidBottomInset: true,
@@ -189,8 +187,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: <Color>[
-                        FlutterFlowTheme.of(context).primary,
-                        FlutterFlowTheme.of(context).secondary
+                        AirUtilTheme.of(context).primary,
+                        AirUtilTheme.of(context).secondary
                       ],
                       stops: const <double>[0.0, 1.0],
                       begin: const AlignmentDirectional(0.0, -1.0),
@@ -234,7 +232,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               child: Text(
                                                 'AIR Studio',
                                                 style:
-                                                    FlutterFlowTheme.of(context)
+                                                    AirUtilTheme.of(context)
                                                         .headlineLarge
                                                         .override(
                                                           fontFamily: 'Rubik',
@@ -261,7 +259,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                           child: Container(
                             width: MediaQuery.sizeOf(context).width * 0.9,
                             decoration: BoxDecoration(
-                              color: FlutterFlowTheme.of(context)
+                              color: AirUtilTheme.of(context)
                                   .secondaryBackground,
                               borderRadius: BorderRadius.circular(24.0),
                               boxShadow: const [
@@ -290,9 +288,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             style: (MediaQuery.sizeOf(context)
                                                         .width >
                                                     2000)
-                                                ? FlutterFlowTheme.of(context)
+                                                ? AirUtilTheme.of(context)
                                                     .displaySmall
-                                                : FlutterFlowTheme.of(context)
+                                                : AirUtilTheme.of(context)
                                                     .bodyLarge,
                                           ),
                                         ),
@@ -314,7 +312,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 _model.emailAddressController,
                                             decoration: InputDecoration(
                                               labelText: 'Email Address',
-                                              labelStyle: FlutterFlowTheme.of(
+                                              labelStyle: AirUtilTheme.of(
                                                       context)
                                                   .bodyMedium
                                                   .override(
@@ -324,7 +322,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                   ),
                                               hintText:
                                                   'Enter your email here...',
-                                              hintStyle: FlutterFlowTheme.of(
+                                              hintStyle: AirUtilTheme.of(
                                                       context)
                                                   .bodyMedium
                                                   .override(
@@ -367,14 +365,14 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               ),
                                               filled: true,
                                               fillColor:
-                                                  FlutterFlowTheme.of(context)
+                                                  AirUtilTheme.of(context)
                                                       .white,
                                               contentPadding:
                                                   const EdgeInsetsDirectional
                                                       .fromSTEB(
                                                       16.0, 24.0, 16.0, 0.0),
                                             ),
-                                            style: FlutterFlowTheme.of(context)
+                                            style: AirUtilTheme.of(context)
                                                 .bodyMedium
                                                 .override(
                                                   fontFamily: 'Rubik',
@@ -405,7 +403,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 !_model.passwordVisibility,
                                             decoration: InputDecoration(
                                               labelText: 'Password',
-                                              labelStyle: FlutterFlowTheme.of(
+                                              labelStyle: AirUtilTheme.of(
                                                       context)
                                                   .bodyMedium
                                                   .override(
@@ -415,7 +413,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                   ),
                                               hintText:
                                                   'Enter your password here...',
-                                              hintStyle: FlutterFlowTheme.of(
+                                              hintStyle: AirUtilTheme.of(
                                                       context)
                                                   .bodyMedium
                                                   .override(
@@ -458,7 +456,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               ),
                                               filled: true,
                                               fillColor:
-                                                  FlutterFlowTheme.of(context)
+                                                  AirUtilTheme.of(context)
                                                       .white,
                                               contentPadding:
                                                   const EdgeInsetsDirectional
@@ -485,7 +483,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 ),
                                               ),
                                             ),
-                                            style: FlutterFlowTheme.of(context)
+                                            style: AirUtilTheme.of(context)
                                                 .bodyMedium
                                                 .override(
                                                   fontFamily: 'Rubik',
@@ -526,7 +524,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             //context.pushNamed('changePassword');
                                           },
                                           text: 'Forgot Password?',
-                                          options: FFButtonOptions(
+                                          options: AirUtilOptions(
                                             width: 170.0,
                                             height: (MediaQuery.sizeOf(context)
                                                         .width <
@@ -539,15 +537,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 const EdgeInsetsDirectional
                                                     .fromSTEB(
                                                     0.0, 0.0, 0.0, 0.0),
-                                            color: FlutterFlowTheme.of(context)
+                                            color: AirUtilTheme.of(context)
                                                 .white,
                                             textStyle:
-                                                FlutterFlowTheme.of(context)
+                                                AirUtilTheme.of(context)
                                                     .titleSmall
                                                     .override(
                                                       fontFamily: 'Rubik',
                                                       color:
-                                                          FlutterFlowTheme.of(
+                                                          AirUtilTheme.of(
                                                                   context)
                                                               .primary,
                                                     ),
@@ -706,7 +704,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 ));
                                           },
                                           text: 'Login',
-                                          options: FFButtonOptions(
+                                          options: AirUtilOptions(
                                             width: 120.0,
                                             height: 52.0,
                                             padding: const EdgeInsetsDirectional
@@ -715,10 +713,10 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 const EdgeInsetsDirectional
                                                     .fromSTEB(
                                                     0.0, 0.0, 0.0, 0.0),
-                                            color: FlutterFlowTheme.of(context)
+                                            color: AirUtilTheme.of(context)
                                                 .primary,
                                             textStyle:
-                                                FlutterFlowTheme.of(context)
+                                                AirUtilTheme.of(context)
                                                     .titleSmall
                                                     .override(
                                                       fontFamily: 'Inter',
@@ -789,7 +787,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         child: SizedBox(
                                           // width: 40,
                                           // height: 40,
-                                          child: FlutterFlowIconButton(
+                                          child: AirUtilIconButton(
                                             //enabled: (currentUser != null),
                                             caption: 'Profile',
                                             fillColor: Colors.white,
@@ -843,7 +841,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 ));
                                           },
                                           text: 'Create Account',
-                                          options: FFButtonOptions(
+                                          options: AirUtilOptions(
                                             width: 170.0,
                                             height: 40.0,
                                             padding: const EdgeInsetsDirectional
@@ -852,15 +850,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 const EdgeInsetsDirectional
                                                     .fromSTEB(
                                                     0.0, 0.0, 0.0, 0.0),
-                                            color: FlutterFlowTheme.of(context)
+                                            color: AirUtilTheme.of(context)
                                                 .white,
                                             textStyle:
-                                                FlutterFlowTheme.of(context)
+                                                AirUtilTheme.of(context)
                                                     .titleSmall
                                                     .override(
                                                       fontFamily: 'Rubik',
                                                       color:
-                                                          FlutterFlowTheme.of(
+                                                          AirUtilTheme.of(
                                                                   context)
                                                               .primary,
                                                     ),
@@ -896,12 +894,12 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           }),
                                       SizedBox(width: kIconButtonGap),*/
                                       isSupervisor
-                                          ? FlutterFlowIconButton(
+                                          ? AirUtilIconButton(
                                               enabled: true,
                                               fillColor: Colors.white,
                                               tooltipMessage: 'Delete AIRs',
                                               borderColor:
-                                                  FlutterFlowTheme.of(context)
+                                                  AirUtilTheme.of(context)
                                                       .primary,
                                               borderRadius: 30,
                                               borderWidth: 1,
@@ -1007,7 +1005,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         const AlignmentDirectional(0.95, 0.0),
                                     child: Text(
                                       '\u00a92026 Hyperbook Ltd.    ${versionNumber.toString()}  ',
-                                      style: FlutterFlowTheme.of(context)
+                                      style: AirUtilTheme.of(context)
                                           .bodySmall
                                           .override(
                                             fontFamily: 'Rubik',

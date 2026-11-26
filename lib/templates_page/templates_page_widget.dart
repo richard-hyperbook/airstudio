@@ -160,16 +160,16 @@ class _TemplatesPageWidgetState extends State<TemplatesPageWidget> {
       key: scaffoldKey,
       appBar: AppBar(
         title: Text('Templates', style: TextStyle(color: Colors.white)),
-        backgroundColor: FlutterFlowTheme.of(context).primary,
+        backgroundColor: AirUtilTheme.of(context).primary,
         iconTheme: IconThemeData(color: Colors.white),
         actions:[
-          FlutterFlowIconButton(
+          AirUtilIconButton(
             caption: 'Create\ntemplate',
             buttonWidth: 150,
             enabled: true,
             fillColor: Colors.white,
             tooltipMessage: 'Create Session',
-            borderColor: FlutterFlowTheme.of(context).primary,
+            borderColor: AirUtilTheme.of(context).primary,
             borderRadius: 30,
             borderWidth: 1,
             buttonSize: 50,
@@ -180,7 +180,7 @@ class _TemplatesPageWidgetState extends State<TemplatesPageWidget> {
           ),
         ]
       ),
-      backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+      backgroundColor: AirUtilTheme.of(context).secondaryBackground,
       body: _isLoading
           ? Center(child: CircularProgressIndicator())
           : ListView.builder(
@@ -329,15 +329,15 @@ class _QuestionsEditPageState extends State<QuestionsEditPage> {
       appBar: AppBar(
         title: Text('${widget.template.name} - Questions',
             style: TextStyle(color: Colors.white)),
-        backgroundColor: FlutterFlowTheme.of(context).primary,
+        backgroundColor: AirUtilTheme.of(context).primary,
         iconTheme: IconThemeData(color: Colors.white),
         actions: [
 
-          FlutterFlowIconButton(
+          AirUtilIconButton(
             enabled: true,
             fillColor: Colors.white,
             tooltipMessage: 'Add Question',
-            borderColor: FlutterFlowTheme.of(context).primary,
+            borderColor: AirUtilTheme.of(context).primary,
             borderRadius: 30,
             borderWidth: 1,
             buttonSize: 40,
@@ -362,11 +362,11 @@ class _QuestionsEditPageState extends State<QuestionsEditPage> {
           SizedBox(width: kIconButtonGap),
 
           if (canEdit)
-            FlutterFlowIconButton(
+            AirUtilIconButton(
             enabled: true,
             fillColor: Colors.white,
             tooltipMessage: 'Add Question',
-            borderColor: FlutterFlowTheme.of(context).primary,
+            borderColor: AirUtilTheme.of(context).primary,
             borderRadius: 30,
             borderWidth: 1,
             buttonSize: 40,

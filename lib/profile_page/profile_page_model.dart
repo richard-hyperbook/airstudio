@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 
-class ProfilePageModel extends FlutterFlowModel {
+class ProfilePageModel extends AirUtilModel {
   /// Initialization and disposal methods.
 
   TextEditingController? textControllerFullName;

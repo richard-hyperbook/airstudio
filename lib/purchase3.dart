@@ -234,11 +234,11 @@ class _Purchase3State extends State<Purchase3> {
         backgroundColor: Colors.white,
         appBar: AppBar(
           leading: BackButton(color: Colors.white),
-          backgroundColor: FlutterFlowTheme.of(context).primary,
+          backgroundColor: AirUtilTheme.of(context).primary,
           automaticallyImplyLeading: false,
           title: Text(
             'Air Studio Purchase Subscription',
-            style: FlutterFlowTheme.of(context).headlineMedium.override(
+            style: AirUtilTheme.of(context).headlineMedium.override(
                   fontFamily: 'Rubik',
                   color: Colors.white,
                   fontSize: 22.0,
@@ -250,7 +250,7 @@ class _Purchase3State extends State<Purchase3> {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
             SizedBox(height: 20),
-            FlutterFlowIconButton(
+            AirUtilIconButton(
               showLoadingIndicator: false,
               caption: 'Buy Subscription',
               tooltipMessage: '',
@@ -265,7 +265,7 @@ class _Purchase3State extends State<Purchase3> {
               },
             ),
             SizedBox(height: 20),
-            FlutterFlowIconButton(
+            AirUtilIconButton(
               showLoadingIndicator: false,
               caption: 'Show Subscription',
               tooltipMessage: '',

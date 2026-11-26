@@ -48,17 +48,17 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
     context.watch<FFAppState>();
     return Title(
         title: 'changePassword',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+        color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
           backgroundColor: Colors.white,
           appBar: AppBar(
             leading: BackButton(color: Colors.white),
-            backgroundColor: FlutterFlowTheme.of(context).primary,
+            backgroundColor: AirUtilTheme.of(context).primary,
             automaticallyImplyLeading: false,
             title: Text(
               'Hyperbook Change Password',
-              style: FlutterFlowTheme.of(context).headlineMedium.override(
+              style: AirUtilTheme.of(context).headlineMedium.override(
                     fontFamily: 'Rubik',
                     color: Colors.white,
                     fontSize: 22.0,
@@ -114,7 +114,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                       decoration: InputDecoration(
                         labelText: 'Email Address',
                         labelStyle:
-                            FlutterFlowTheme.of(context).bodyMedium.override(
+                            AirUtilTheme.of(context).bodyMedium.override(
                                   fontFamily: 'Lexend Deca',
                                   color: const Color(0xFF95A1AC),
                                   fontSize: 14.0,
@@ -122,7 +122,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                                 ),
                         hintText: 'Your email..',
                         hintStyle:
-                            FlutterFlowTheme.of(context).bodyMedium.override(
+                            AirUtilTheme.of(context).bodyMedium.override(
                                   fontFamily: 'Lexend Deca',
                                   color: const Color(0xFF95A1AC),
                                   fontSize: 14.0,
@@ -161,7 +161,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                         contentPadding: const EdgeInsetsDirectional.fromSTEB(
                             20.0, 24.0, 0.0, 24.0),
                       ),
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                      style: AirUtilTheme.of(context).bodyMedium.override(
                             fontFamily: 'Lexend Deca',
                             color: const Color(0xFF14181B),
                             fontSize: 14.0,
@@ -179,7 +179,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                         Expanded(
                           child: Text(
                             'We will send you an email with a link to reset your password, please enter the email associated with your account.',
-                            style: FlutterFlowTheme.of(context).bodyMedium,
+                            style: AirUtilTheme.of(context).bodyMedium,
                           ),
                         ),
                       ],
@@ -222,16 +222,16 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                           context.pop();
                         },
                         text: 'Send Reset Link',
-                        options: FFButtonOptions(
+                        options: AirUtilOptions(
                           width: 340.0,
                           height: 60.0,
                           padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
                           iconPadding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).primary,
+                          color: AirUtilTheme.of(context).primary,
                           textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
+                              AirUtilTheme.of(context).titleSmall.override(
                                     fontFamily: 'Lexend Deca',
                                     color: Colors.white,
                                     fontSize: 16.0,

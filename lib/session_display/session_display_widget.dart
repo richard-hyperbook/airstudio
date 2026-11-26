@@ -13,7 +13,6 @@ import '/../custom_code/widgets/toast.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
 //import '/backend/push_notifications/push_notifications_util.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -22,7 +21,7 @@ import 'session_display_model.dart';
 import '../../app_state.dart';
 import '/app_state.dart';
 // import 'package:flutter_intro/flutter_intro.dart';
-import '/custom_code/widgets/permissions.dart';
+
 export 'session_display_model.dart';
 import 'dart:math';
 import '../../appwrite_interface.dart';
@@ -243,7 +242,7 @@ class _SessionDisplayWidgetState
   }
 
   Widget showAIRDeleteButton(int index) {
-    return FlutterFlowIconButton(
+    return AirUtilIconButton(
         showLoadingIndicator: true,
         caption: 'Delete AIR',
         tooltipMessage: 'Remove all stored data',
@@ -292,7 +291,7 @@ class _SessionDisplayWidgetState
   }
 
   Widget showCreateArchiveButton(int index) {
-    return FlutterFlowIconButton(
+    return AirUtilIconButton(
         showLoadingIndicator: true,
         caption: 'Save AIR in cloud',
         tooltipMessage: 'Archive complete AIR',
@@ -344,7 +343,7 @@ class _SessionDisplayWidgetState
   }
 
   Widget showArchiveRestoreButton(int index) {
-    return FlutterFlowIconButton(
+    return AirUtilIconButton(
         showLoadingIndicator: true,
         caption: 'Restore AIR from cloud',
         tooltipMessage: 'Restore complete AIR',
@@ -418,7 +417,7 @@ class _SessionDisplayWidgetState
         // height: 350.0,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(16)),
-          color: FlutterFlowTheme.of(context).secondaryBackground,
+          color: AirUtilTheme.of(context).secondaryBackground,
           boxShadow: [
             BoxShadow(
               blurRadius: 15.0,
@@ -427,7 +426,7 @@ class _SessionDisplayWidgetState
             )
           ],
           border: Border.all(
-            color: FlutterFlowTheme.of(context).lineColor,
+            color: AirUtilTheme.of(context).lineColor,
             width: 1.0,
           ),
         ),
@@ -445,7 +444,7 @@ class _SessionDisplayWidgetState
                     child: Text(
                       'Client: ${session.clientDisplayName}',
                       softWrap: false,
-                      style: FlutterFlowTheme.of(context).bodyMedium,
+                      style: AirUtilTheme.of(context).bodyMedium,
                     ),
                   ),
                   SingleChildScrollView(
@@ -456,7 +455,7 @@ class _SessionDisplayWidgetState
                     child: Text(
                       softWrap: false,
                       'Date: ${(DateFormat.yMMMd().format(session.$createdAt!))}',
-                      style: FlutterFlowTheme.of(context).bodyMedium,
+                      style: AirUtilTheme.of(context).bodyMedium,
                     ),
                   ),
                   SingleChildScrollView(
@@ -468,13 +467,13 @@ class _SessionDisplayWidgetState
                       children: <Widget>[
                         Text(
                           '',
-                          style: FlutterFlowTheme.of(context).bodyMedium,
+                          style: AirUtilTheme.of(context).bodyMedium,
                         ),
                       ],
                     ),
                   ),
                   Row(children: [
-                    FlutterFlowIconButton(
+                    AirUtilIconButton(
                       showLoadingIndicator: true,
                       caption: 'Edit',
                       tooltipMessage: 'Edit session',
@@ -517,7 +516,7 @@ class _SessionDisplayWidgetState
                     ),
                   ]),
                   SizedBox(height: kIconButtonGap),
-                  FlutterFlowIconButton(
+                  AirUtilIconButton(
                       // showLoadingIndicator: true
                       caption: ((session.videoCreated!) &&
                               (!session.sessionModified!))
@@ -614,7 +613,7 @@ class _SessionDisplayWidgetState
                           },*/
                       ),
                   SizedBox(height: kIconButtonGap),
-                  FlutterFlowIconButton(
+                  AirUtilIconButton(
                       showLoadingIndicator: true,
                       caption: (sessions![sessionIndex].videoCreated!)
                           ? 'Load video'
@@ -670,7 +669,7 @@ class _SessionDisplayWidgetState
                                         : Container(color: Colors.amber),
                                   ),
                                   actions: [
-                                    FlutterFlowIconButton(
+                                    AirUtilIconButton(
                                       showLoadingIndicator: true,
                                       caption: (sessions![sessionIndex]
                                               .videoCreated!)
@@ -705,7 +704,7 @@ class _SessionDisplayWidgetState
                             });
                       }),
                   SizedBox(height: kIconButtonGap),
-                  FlutterFlowIconButton(
+                  AirUtilIconButton(
                       showLoadingIndicator: true,
                       caption: 'Send email',
                       tooltipMessage: 'Send email with link to video',
@@ -795,7 +794,7 @@ class _SessionDisplayWidgetState
                             });
                       }),
                   SizedBox(height: kIconButtonGap),
-                  FlutterFlowIconButton(
+                  AirUtilIconButton(
                       showLoadingIndicator: true,
                       caption: 'Delete',
                       tooltipMessage: 'Delete AIR',
@@ -1163,7 +1162,7 @@ class _SessionDisplayWidgetState
             }
             return Title(
                 title: 'session_display',
-                color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
+                color: AirUtilTheme.of(context).primary.withAlpha(0XFF),
                 child: Scaffold(
                     key: scaffoldKey,
                     backgroundColor: const Color(0xFFF5F5F5),
@@ -1199,11 +1198,11 @@ class _SessionDisplayWidgetState
  */
                     appBar: AppBar(
                       leading: BackButton(color: Colors.white),
-                      backgroundColor: FlutterFlowTheme.of(context).primary,
+                      backgroundColor: AirUtilTheme.of(context).primary,
                       automaticallyImplyLeading: false,
                       title: Text(
                         'AIRs',
-                        style: FlutterFlowTheme.of(context)
+                        style: AirUtilTheme.of(context)
                             .headlineMedium
                             .override(
                               fontFamily: 'Rubik',
@@ -1214,12 +1213,12 @@ class _SessionDisplayWidgetState
                       actions: [
                         // insertOutstandingRequestsButton(context),
 
-                        FlutterFlowIconButton(
+                        AirUtilIconButton(
                           caption: 'Add\nAIR',
                           enabled: true,
                           fillColor: Colors.white,
                           tooltipMessage: 'Create AIR',
-                          borderColor: FlutterFlowTheme.of(context).primary,
+                          borderColor: AirUtilTheme.of(context).primary,
                           borderRadius: 20,
                           borderWidth: 1,
                           buttonSize: 50,
@@ -1247,7 +1246,7 @@ class _SessionDisplayWidgetState
                         height: MediaQuery.sizeOf(context).height,
                         decoration: BoxDecoration(
                           color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
+                              AirUtilTheme.of(context).secondaryBackground,
                         ),
                         child: SingleChildScrollView(
                           // controller: hyperbookDisplayscrollController,
@@ -1364,7 +1363,7 @@ class _SessionDisplayWidgetState
                                                       });
                                                 }
                                               },
-                                              options: FFButtonOptions(
+                                              options: AirUtilOptions(
                                                 //width: 200.0,
                                                 height: 30.0,
                                                 padding:
@@ -1376,10 +1375,10 @@ class _SessionDisplayWidgetState
                                                         .fromSTEB(
                                                         0.0, 0.0, 0.0, 0.0),
                                                 color:
-                                                    FlutterFlowTheme.of(context)
+                                                    AirUtilTheme.of(context)
                                                         .primary,
                                                 textStyle:
-                                                    FlutterFlowTheme.of(context)
+                                                    AirUtilTheme.of(context)
                                                         .titleSmall
                                                         .override(
                                                           fontFamily: 'Rubik',
@@ -1404,7 +1403,7 @@ class _SessionDisplayWidgetState
                                             child: FFButtonWidget(
                                               text: 'loadDB',
                                               onPressed: () async {},
-                                              options: FFButtonOptions(
+                                              options: AirUtilOptions(
                                                 //width: 200.0,
                                                 height: 30.0,
                                                 padding:
@@ -1416,10 +1415,10 @@ class _SessionDisplayWidgetState
                                                         .fromSTEB(
                                                         0.0, 0.0, 0.0, 0.0),
                                                 color:
-                                                    FlutterFlowTheme.of(context)
+                                                    AirUtilTheme.of(context)
                                                         .primary,
                                                 textStyle:
-                                                    FlutterFlowTheme.of(context)
+                                                    AirUtilTheme.of(context)
                                                         .titleSmall
                                                         .override(
                                                           fontFamily: 'Rubik',
@@ -1447,7 +1446,7 @@ class _SessionDisplayWidgetState
                                 child: Container(
                                   child: (sessions!.length < 1)
                                       ? Text('No AIRs available',
-                                          style: FlutterFlowTheme.of(context)
+                                          style: AirUtilTheme.of(context)
                                               .bodyMedium)
                                       : ListView.builder(
                                           physics:

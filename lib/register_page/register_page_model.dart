@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 
-class RegisterPageModel extends FlutterFlowModel {
+class RegisterPageModel extends AirUtilModel {
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for inputNormal widget.

@@ -4,11 +4,6 @@ import 'package:provider/provider.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
 // import '/backend/firebase_storage/storage.dart';
-import '../index.dart';
-import '../localDB.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import '/flutter_flow/custom_functions.dart' as functions;
-import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'help_model.dart';
@@ -221,11 +216,11 @@ If you click on the chexkbox labelled "Store AIRs in cloud", then each time you 
         backgroundColor: Colors.white,
         appBar: AppBar(
           leading: BackButton(color: Colors.white),
-          backgroundColor: FlutterFlowTheme.of(context).primary,
+          backgroundColor: AirUtilTheme.of(context).primary,
           automaticallyImplyLeading: false,
           title: Text(
             'Air Studio Help',
-            style: FlutterFlowTheme.of(context).headlineMedium.override(
+            style: AirUtilTheme.of(context).headlineMedium.override(
                   fontFamily: 'Rubik',
                   color: Colors.white,
                   fontSize: 22.0,

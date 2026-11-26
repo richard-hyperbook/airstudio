@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 
-class ResetPasswordModel extends FlutterFlowModel {
+class ResetPasswordModel extends AirUtilModel {
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for emailAddress widget.

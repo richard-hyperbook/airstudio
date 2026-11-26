@@ -10,7 +10,7 @@ import '../appwrite_interface.dart';
 const String kThemeModeKey = '__theme_mode__';
 // SharedPreferences? globalSharedPrefs;
 
-abstract class FlutterFlowTheme {
+abstract class AirUtilTheme {
  static Future initialize() async {
 
    globalSharedPrefs = await SharedPreferences.getInstance();
@@ -34,7 +34,7 @@ abstract class FlutterFlowTheme {
       : globalSharedPrefs?.setBool(kThemeModeKey, mode == ThemeMode.dark);
 
 
-  static FlutterFlowTheme of(BuildContext context) {
+  static AirUtilTheme of(BuildContext context) {
     return Theme.of(context).brightness == Brightness.dark
         ? DarkModeTheme()
         : LightModeTheme();
@@ -142,7 +142,7 @@ abstract class FlutterFlowTheme {
   Typography get typography => ThemeTypography(this);
 }
 
-class LightModeTheme extends FlutterFlowTheme {
+class LightModeTheme extends AirUtilTheme {
   @Deprecated('Use primary instead')
   Color get primaryColor => primary;
   @Deprecated('Use secondary instead')
@@ -228,7 +228,7 @@ abstract class Typography {
 class ThemeTypography extends Typography {
   ThemeTypography(this.theme);
 
-  final FlutterFlowTheme theme;
+  final AirUtilTheme theme;
 
   String get displayLargeFamily => 'Outfit';
   TextStyle get displayLarge => GoogleFonts.getFont(
@@ -337,7 +337,7 @@ class ThemeTypography extends Typography {
       );
 }
 
-class DarkModeTheme extends FlutterFlowTheme {
+class DarkModeTheme extends AirUtilTheme {
   @Deprecated('Use primary instead')
   Color get primaryColor => primary;
   @Deprecated('Use secondary instead')
